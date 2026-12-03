@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Do I need to file a tax return? Free UK Self Assessment check | Tax Letter Sorted</title>
+<meta name="description" content="Free check: do you need a Self Assessment tax return? Answer short questions about self-employment, side income, online selling, rent, shares, crypto and savings. Rules checked against GOV.UK.">
+<link rel="canonical" href="https://taxletters.accounted4tax.co.uk/do-i-need-a-tax-return/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tax Letter Sorted">
+<meta property="og:title" content="Do I need to file a tax return? Free check">
+<meta property="og:description" content="Answer a few short questions to see whether you're likely to need a Self Assessment tax return. Free, about 5 minutes.">
+<meta property="og:url" content="https://taxletters.accounted4tax.co.uk/do-i-need-a-tax-return/">
+<meta property="og:image" content="https://taxletters.accounted4tax.co.uk/images/og.png">
+<meta property="og:locale" content="en_GB">
+<link rel="icon" href="../images/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../css/app.css?v=20261203b">
+<script src="../js/config.js"></script>
+<script src="../js/i18n.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../"><b data-i18n="common.brand">Tax Letter Sorted</b><span data-i18n="common.by">by Accounted4Tax</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang-btn="ro" aria-pressed="false">RO</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="callout" data-translation-note hidden data-i18n="common.english_authoritative">This page is a translation. The English version is the official one.</p>
+
+  <section class="stack" id="fc-start">
+    <h1 data-i18n="fc.page.title">Do I need to file a tax return?</h1>
+    <p class="lead" data-i18n="fc.page.intro">Answer a few short questions to see whether you're likely to need a Self Assessment tax return. It's free, takes about 5 minutes, and you don't need to give your name.</p>
+    <p class="note" style="text-align:left" data-i18n="fc.page.trust" data-var="date">Rules checked against GOV.UK by a qualified accountant (MAAT). Last reviewed 3 December 2026.</p>
+    <label class="field"><span data-i18n="fc.page.year_q">Which tax year are you checking?</span>
+      <select id="fc-year"><option value="">…</option></select>
+      <span class="hint" data-i18n="fc.page.year_help">A tax year runs from 6 April to 5 April. If you're filing now (before 31 January), it's usually the year that ended last April.</span>
+    </label>
+    <button type="button" class="btn" id="fc-begin" data-i18n="fc.page.start">Start the check</button>
+    <p class="error" id="fc-error" role="alert" hidden></p>
+  </section>
+
+  <form id="fc-form" class="stack" novalidate hidden>
+    <p class="note" style="text-align:left" id="fc-progress"></p>
+<section class="stack fcsec" data-section="1" hidden>
+  <h2 data-i18n="fc.sections.1">Your Self Assessment status</h2>
+  <fieldset class="q" data-q="registered_for_sa" data-type="yn">
+    <legend data-i18n="fc.q.registered_for_sa.q" data-var="">Are you registered for Self Assessment, with a UTR (Unique Taxpayer Reference) that is still active?</legend>
+    <span class="hint" data-i18n="fc.q.registered_for_sa.help" data-var="">Your UTR is a 10-digit number on letters from HMRC about Self Assessment. Answer No if HMRC has closed your Self Assessment record.</span>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="registered_for_sa" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="registered_for_sa" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="registered_for_sa" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="hmrc_asked" data-type="yn">
+    <legend data-i18n="fc.q.hmrc_asked.q" data-var="">Has HMRC asked you to send a tax return for this tax year?</legend>
+    <span class="hint" data-i18n="fc.q.hmrc_asked.help" data-var="">For example a &quot;notice to file&quot; letter, or an email or message in your HMRC account.</span>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="hmrc_asked" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="hmrc_asked" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="hmrc_asked" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="penalty_letter" data-type="yno" data-if="hmrc_asked:yes" hidden>
+    <legend data-i18n="fc.q.penalty_letter.q" data-var="">Have you also received a penalty letter for this year?</legend>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="penalty_letter" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="penalty_letter" value="no"><span data-i18n="fc.page.no">No</span></label></div>
+  </fieldset>
+</section>
+<section class="stack fcsec" data-section="2" hidden>
+  <h2 data-i18n="fc.sections.2">Work and side income</h2>
+  <fieldset class="q" data-q="self_employed" data-type="yn">
+    <legend data-i18n="fc.q.self_employed.q" data-var="">Were you self-employed (a sole trader) at any time in this tax year?</legend>
+    <span class="hint" data-i18n="fc.q.self_employed.help" data-var="">Working for yourself, not as an employee, for example as a driver, cleaner, hairdresser or tradesperson.</span>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="self_employed" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="self_employed" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="self_employed" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="trading_takings" data-type="amount" data-if="self_employed:yes" hidden>
+    <legend data-i18n="fc.q.trading_takings.q" data-var="">What were your total takings for the year, before expenses?</legend>
+    <span class="hint" data-i18n="fc.q.trading_takings.help" data-var="">All money received from your self-employment, before taking off any costs.</span>
+    <label class="field"><span class="sr" data-i18n="fc.q.trading_takings.q">What were your total takings for the year, before expenses?</span><span class="fcmoney">£<input type="number" inputmode="decimal" min="0" step="0.01" name="trading_takings" autocomplete="off"></span></label>
+    <label class="check"><input type="checkbox" name="trading_takings__ns"><span data-i18n="fc.page.amount_not_sure">I&#x27;m not sure of the amount</span></label>
+  </fieldset>
+  <fieldset class="q" data-q="wants_to_claim" data-type="yn" data-if="self_employed:yes" hidden>
+    <legend data-i18n="fc.q.wants_to_claim.q" data-var="allowance">Do you want to claim a loss or expenses, or pay voluntary National Insurance?</legend>
+    <span class="hint" data-i18n="fc.q.wants_to_claim.help" data-var="allowance">Only matters if your takings were £1,000 or less.</span>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="wants_to_claim" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="wants_to_claim" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="wants_to_claim" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="cis_subcontractor" data-type="yn">
+    <legend data-i18n="fc.q.cis_subcontractor.q" data-var="">Did you work as a subcontractor under the Construction Industry Scheme (CIS)?</legend>
+    <span class="hint" data-i18n="fc.q.cis_subcontractor.help" data-var="">Your contractor takes tax off your pay and gives you CIS statements.</span>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="cis_subcontractor" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="cis_subcontractor" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="cis_subcontractor" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="cis_gross_pay" data-type="amount" data-if="cis_subcontractor:yes" hidden>
+    <legend data-i18n="fc.q.cis_gross_pay.q" data-var="">What was your gross pay for the year, before CIS deductions?</legend>
+    <span class="hint" data-i18n="fc.q.cis_gross_pay.help" data-var="">The total on your CIS statements before tax was taken off.</span>
+    <label class="field"><span class="sr" data-i18n="fc.q.cis_gross_pay.q">What was your gross pay for the year, before CIS deductions?</span><span class="fcmoney">£<input type="number" inputmode="decimal" min="0" step="0.01" name="cis_gross_pay" autocomplete="off"></span></label>
+    <label class="check"><input type="checkbox" name="cis_gross_pay__ns"><span data-i18n="fc.page.amount_not_sure">I&#x27;m not sure of the amount</span></label>
+  </fieldset>
+  <fieldset class="q" data-q="side_activity" data-type="multi">
+    <legend data-i18n="fc.q.side_activity.q" data-var="">Which of these did you do to earn money outside a job? (tick all that apply)</legend>
+    <div class="stack fcopts"><label class="opt"><input type="checkbox" name="side_activity" value="none"><span data-i18n="fc.q.side_activity.options.none">None of these</span></label><label class="opt"><input type="checkbox" name="side_activity" value="own_unwanted_items"><span data-i18n="fc.q.side_activity.options.own_unwanted_items">Sold my own unwanted belongings</span></label><label class="opt"><input type="checkbox" name="side_activity" value="buy_to_resell"><span data-i18n="fc.q.side_activity.options.buy_to_resell">Bought things to resell</span></label><label class="opt"><input type="checkbox" name="side_activity" value="make_to_sell"><span data-i18n="fc.q.side_activity.options.make_to_sell">Made things to sell</span></label><label class="opt"><input type="checkbox" name="side_activity" value="gig_or_services"><span data-i18n="fc.q.side_activity.options.gig_or_services">Gig work or services (delivery, taxi, freelance, cleaning, etc.)</span></label><label class="opt"><input type="checkbox" name="side_activity" value="not_sure"><span data-i18n="fc.q.side_activity.options.not_sure">I&#x27;m not sure how to describe it</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="side_takings" data-type="amount" data-if="side_activity:buy_to_resell|make_to_sell|gig_or_services" hidden>
+    <legend data-i18n="fc.q.side_takings.q" data-var="">What were your total takings from these, before expenses?</legend>
+    <span class="hint" data-i18n="fc.q.side_takings.help" data-var="">Include sales on Vinted, eBay, Etsy, Depop and similar sites, and payments from apps.</span>
+    <label class="field"><span class="sr" data-i18n="fc.q.side_takings.q">What were your total takings from these, before expenses?</span><span class="fcmoney">£<input type="number" inputmode="decimal" min="0" step="0.01" name="side_takings" autocomplete="off"></span></label>
+    <label class="check"><input type="checkbox" name="side_takings__ns"><span data-i18n="fc.page.amount_not_sure">I&#x27;m not sure of the amount</span></label>
+  </fieldset>
+  <fieldset class="q" data-q="tips_outside_payroll" data-type="yn">
+    <legend data-i18n="fc.q.tips_outside_payroll.q" data-var="">Did you receive tips or commission that were not taxed through your employer&#x27;s payroll?</legend>
+    <span class="hint" data-i18n="fc.q.tips_outside_payroll.help" data-var="">For example cash tips, or tips paid to you directly by customers or an app.</span>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="tips_outside_payroll" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="tips_outside_payroll" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="tips_outside_payroll" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+</section>
+<section class="stack fcsec" data-section="3" hidden>
+  <h2 data-i18n="fc.sections.3">Property</h2>
+  <fieldset class="q" data-q="rents_property" data-type="yn">
+    <legend data-i18n="fc.q.rents_property.q" data-var="">Did you rent out a property or land (not a room in your own home)?</legend>
+    <span class="hint" data-i18n="fc.q.rents_property.help" data-var="">Include your share if you own it jointly. Property abroad counts as foreign income (question 7.2).</span>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="rents_property" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="rents_property" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="rents_property" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="gross_rent" data-type="amount" data-if="rents_property:yes" hidden>
+    <legend data-i18n="fc.q.gross_rent.q" data-var="">What was your share of the rent for the year, before expenses?</legend>
+    <label class="field"><span class="sr" data-i18n="fc.q.gross_rent.q">What was your share of the rent for the year, before expenses?</span><span class="fcmoney">£<input type="number" inputmode="decimal" min="0" step="0.01" name="gross_rent" autocomplete="off"></span></label>
+    <label class="check"><input type="checkbox" name="gross_rent__ns"><span data-i18n="fc.page.amount_not_sure">I&#x27;m not sure of the amount</span></label>
+  </fieldset>
+  <fieldset class="q" data-q="room_in_main_home" data-type="yn">
+    <legend data-i18n="fc.q.room_in_main_home.q" data-var="">Did you let a room in the home you live in?</legend>
+    <span class="hint" data-i18n="fc.q.room_in_main_home.help" data-var="">For example a lodger.</span>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="room_in_main_home" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="room_in_main_home" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="room_in_main_home" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="room_furnished" data-type="yn" data-if="room_in_main_home:yes" hidden>
+    <legend data-i18n="fc.q.room_furnished.q" data-var="">Was the room furnished?</legend>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="room_furnished" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="room_furnished" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="room_furnished" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="room_receipts" data-type="amount" data-if="room_in_main_home:yes" hidden>
+    <legend data-i18n="fc.q.room_receipts.q" data-var="">What did you receive in total for the year, including any meals or cleaning?</legend>
+    <label class="field"><span class="sr" data-i18n="fc.q.room_receipts.q">What did you receive in total for the year, including any meals or cleaning?</span><span class="fcmoney">£<input type="number" inputmode="decimal" min="0" step="0.01" name="room_receipts" autocomplete="off"></span></label>
+    <label class="check"><input type="checkbox" name="room_receipts__ns"><span data-i18n="fc.page.amount_not_sure">I&#x27;m not sure of the amount</span></label>
+  </fieldset>
+  <fieldset class="q" data-q="room_income_shared" data-type="yn" data-if="room_in_main_home:yes" hidden>
+    <legend data-i18n="fc.q.room_income_shared.q" data-var="">Did anyone else also receive rent from letting in the same home?</legend>
+    <span class="hint" data-i18n="fc.q.room_income_shared.help" data-var="">For example a partner or joint owner.</span>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="room_income_shared" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="room_income_shared" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="room_income_shared" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+</section>
+<section class="stack fcsec" data-section="4" hidden>
+  <h2 data-i18n="fc.sections.4">Selling things</h2>
+  <fieldset class="q" data-q="sold_shares" data-type="yn">
+    <legend data-i18n="fc.q.sold_shares.q" data-var="">Did you sell shares or investment funds that were not in an ISA or pension?</legend>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="sold_shares" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="sold_shares" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="sold_shares" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="total_gains" data-type="amount" data-if="sold_shares:yes" hidden>
+    <legend data-i18n="fc.q.total_gains.q" data-var="">What were your total gains, after any losses?</legend>
+    <span class="hint" data-i18n="fc.q.total_gains.help" data-var="">Gain = what you sold for, minus what you paid and costs of buying and selling.</span>
+    <label class="field"><span class="sr" data-i18n="fc.q.total_gains.q">What were your total gains, after any losses?</span><span class="fcmoney">£<input type="number" inputmode="decimal" min="0" step="0.01" name="total_gains" autocomplete="off"></span></label>
+    <label class="check"><input type="checkbox" name="total_gains__ns"><span data-i18n="fc.page.amount_not_sure">I&#x27;m not sure of the amount</span></label>
+  </fieldset>
+  <fieldset class="q" data-q="total_proceeds" data-type="amount" data-if="sold_shares:yes" hidden>
+    <legend data-i18n="fc.q.total_proceeds.q" data-var="">What was the total you sold them for?</legend>
+    <label class="field"><span class="sr" data-i18n="fc.q.total_proceeds.q">What was the total you sold them for?</span><span class="fcmoney">£<input type="number" inputmode="decimal" min="0" step="0.01" name="total_proceeds" autocomplete="off"></span></label>
+    <label class="check"><input type="checkbox" name="total_proceeds__ns"><span data-i18n="fc.page.amount_not_sure">I&#x27;m not sure of the amount</span></label>
+  </fieldset>
+  <fieldset class="q" data-q="crypto_disposals" data-type="yn">
+    <legend data-i18n="fc.q.crypto_disposals.q" data-var="">Did you sell, swap, spend or give away any crypto?</legend>
+    <span class="hint" data-i18n="fc.q.crypto_disposals.help" data-var="">Swapping one crypto for another counts.</span>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="crypto_disposals" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="crypto_disposals" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="crypto_disposals" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="crypto_gain_known" data-type="yn" data-if="crypto_disposals:yes" hidden>
+    <legend data-i18n="fc.q.crypto_gain_known.q" data-var="">Do you know your total gain on crypto?</legend>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="crypto_gain_known" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="crypto_gain_known" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="crypto_gain_known" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="crypto_gain" data-type="amount" data-if="crypto_gain_known:yes" hidden>
+    <legend data-i18n="fc.q.crypto_gain.q" data-var="">What was your total crypto gain?</legend>
+    <label class="field"><span class="sr" data-i18n="fc.q.crypto_gain.q">What was your total crypto gain?</span><span class="fcmoney">£<input type="number" inputmode="decimal" min="0" step="0.01" name="crypto_gain" autocomplete="off"></span></label>
+    <label class="check"><input type="checkbox" name="crypto_gain__ns"><span data-i18n="fc.page.amount_not_sure">I&#x27;m not sure of the amount</span></label>
+  </fieldset>
+  <fieldset class="q" data-q="crypto_income" data-type="yn">
+    <legend data-i18n="fc.q.crypto_income.q" data-var="">Did you receive crypto as pay, or from mining or staking?</legend>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="crypto_income" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="crypto_income" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="crypto_income" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="sold_uk_property" data-type="yn">
+    <legend data-i18n="fc.q.sold_uk_property.q" data-var="">Did you sell a property or land in the UK?</legend>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="sold_uk_property" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="sold_uk_property" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="sold_uk_property" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="main_home_throughout" data-type="home" data-if="sold_uk_property:yes" hidden>
+    <legend data-i18n="fc.q.main_home_throughout.q" data-var="">Was it your main home for the whole time you owned it?</legend>
+    <span class="hint" data-i18n="fc.q.main_home_throughout.help" data-var="">&quot;Partly&quot; means you let it out, used part of it only for business, or lived elsewhere for a time.</span>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="main_home_throughout" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="main_home_throughout" value="partly"><span data-i18n="fc.page.partly">Partly</span></label><label class="opt"><input type="radio" name="main_home_throughout" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="main_home_throughout" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="gain_after_relief" data-type="amount" data-if="main_home_throughout:partly|no" hidden>
+    <legend data-i18n="fc.q.gain_after_relief.q" data-var="">What was your gain, after any relief for the time it was your home?</legend>
+    <label class="field"><span class="sr" data-i18n="fc.q.gain_after_relief.q">What was your gain, after any relief for the time it was your home?</span><span class="fcmoney">£<input type="number" inputmode="decimal" min="0" step="0.01" name="gain_after_relief" autocomplete="off"></span></label>
+    <label class="check"><input type="checkbox" name="gain_after_relief__ns"><span data-i18n="fc.page.amount_not_sure">I&#x27;m not sure of the amount</span></label>
+  </fieldset>
+</section>
+<section class="stack fcsec" data-section="5" hidden>
+  <h2 data-i18n="fc.sections.5">Savings and investments</h2>
+  <fieldset class="q" data-q="savings_or_dividends" data-type="yn">
+    <legend data-i18n="fc.q.savings_or_dividends.q" data-var="">Did you get savings interest (not in an ISA) or dividends from shares?</legend>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="savings_or_dividends" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="savings_or_dividends" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="savings_or_dividends" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="savings_interest" data-type="amount" data-if="savings_or_dividends:yes" hidden>
+    <legend data-i18n="fc.q.savings_interest.q" data-var="">How much savings interest did you get in the year?</legend>
+    <span class="hint" data-i18n="fc.q.savings_interest.help" data-var="">Enter 0 if none.</span>
+    <label class="field"><span class="sr" data-i18n="fc.q.savings_interest.q">How much savings interest did you get in the year?</span><span class="fcmoney">£<input type="number" inputmode="decimal" min="0" step="0.01" name="savings_interest" autocomplete="off"></span></label>
+    <label class="check"><input type="checkbox" name="savings_interest__ns"><span data-i18n="fc.page.amount_not_sure">I&#x27;m not sure of the amount</span></label>
+  </fieldset>
+  <fieldset class="q" data-q="dividends" data-type="amount" data-if="savings_or_dividends:yes" hidden>
+    <legend data-i18n="fc.q.dividends.q" data-var="">How much did you get in dividends?</legend>
+    <span class="hint" data-i18n="fc.q.dividends.help" data-var="">Enter 0 if none.</span>
+    <label class="field"><span class="sr" data-i18n="fc.q.dividends.q">How much did you get in dividends?</span><span class="fcmoney">£<input type="number" inputmode="decimal" min="0" step="0.01" name="dividends" autocomplete="off"></span></label>
+    <label class="check"><input type="checkbox" name="dividends__ns"><span data-i18n="fc.page.amount_not_sure">I&#x27;m not sure of the amount</span></label>
+  </fieldset>
+  <fieldset class="q" data-q="savings_over_allowance" data-type="yn" data-if="savings_or_dividends:yes" hidden>
+    <legend data-i18n="fc.q.savings_over_allowance.q" data-var="">Was it more than your tax-free allowances?</legend>
+    <span class="hint" data-i18n="fc.q.savings_over_allowance.help" data-var="">If you&#x27;re not sure, choose &quot;I&#x27;m not sure&quot;.</span>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="savings_over_allowance" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="savings_over_allowance" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="savings_over_allowance" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+</section>
+<section class="stack fcsec" data-section="6" hidden>
+  <h2 data-i18n="fc.sections.6">Family</h2>
+  <fieldset class="q" data-q="child_benefit_household" data-type="yn">
+    <legend data-i18n="fc.q.child_benefit_household.q" data-var="">Did you or your partner get Child Benefit?</legend>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="child_benefit_household" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="child_benefit_household" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="child_benefit_household" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="income_over_hicbc" data-type="yn" data-if="child_benefit_household:yes" hidden>
+    <legend data-i18n="fc.q.income_over_hicbc.q" data-var="threshold">Was your income more than £60,000 this year?</legend>
+    <span class="hint" data-i18n="fc.q.income_over_hicbc.help" data-var="threshold">Income before tax, including work, rent, savings and dividends.</span>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="income_over_hicbc" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="income_over_hicbc" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="income_over_hicbc" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="higher_earner" data-type="yn" data-if="child_benefit_household:yes" hidden>
+    <legend data-i18n="fc.q.higher_earner.q" data-var="">Was your income higher than your partner&#x27;s?</legend>
+    <span class="hint" data-i18n="fc.q.higher_earner.help" data-var="">Answer Yes if you have no partner.</span>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="higher_earner" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="higher_earner" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="higher_earner" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="has_paye_income" data-type="yn" data-if="child_benefit_household:yes" hidden>
+    <legend data-i18n="fc.q.has_paye_income.q" data-var="">Do you have a job or pension taxed through PAYE?</legend>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="has_paye_income" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="has_paye_income" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="has_paye_income" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+</section>
+<section class="stack fcsec" data-section="7" hidden>
+  <h2 data-i18n="fc.sections.7">Other income and roles</h2>
+  <fieldset class="q" data-q="general_partner" data-type="yn">
+    <legend data-i18n="fc.q.general_partner.q" data-var="">Were you a partner in a general business partnership?</legend>
+    <span class="hint" data-i18n="fc.q.general_partner.help" data-var="">Not a limited company or LLP.</span>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="general_partner" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="general_partner" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="general_partner" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="foreign_income" data-type="yn">
+    <legend data-i18n="fc.q.foreign_income.q" data-var="">Did you have any income from outside the UK?</legend>
+    <span class="hint" data-i18n="fc.q.foreign_income.help" data-var="">For example wages, rent, pensions or interest from abroad.</span>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="foreign_income" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="foreign_income" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="foreign_income" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="director" data-type="yn">
+    <legend data-i18n="fc.q.director.q" data-var="">Are you a director of a limited company?</legend>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="director" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="director" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="director" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="director_dividends" data-type="yn" data-if="director:yes" hidden>
+    <legend data-i18n="fc.q.director_dividends.q" data-var="">Did you receive dividends from the company?</legend>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="director_dividends" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="director_dividends" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="director_dividends" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="director_other_items" data-type="yn" data-if="director:yes" hidden>
+    <legend data-i18n="fc.q.director_other_items.q" data-var="">Do you have a director&#x27;s loan account, untaxed pay or company benefits (like a car)?</legend>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="director_other_items" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="director_other_items" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="director_other_items" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+</section>
+<section class="stack fcsec" data-section="8" hidden>
+  <h2 data-i18n="fc.sections.8">If you already file</h2>
+  <fieldset class="q" data-q="already_files" data-type="yn" data-if="registered_for_sa:yes" hidden>
+    <legend data-i18n="fc.q.already_files.q" data-var="">Did you send a tax return last year?</legend>
+    <div class="stack fcopts"><label class="opt"><input type="radio" name="already_files" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="already_files" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="already_files" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
+  </fieldset>
+  <fieldset class="q" data-q="qualifying_income_last_return" data-type="amount" data-if="already_files:yes" hidden>
+    <legend data-i18n="fc.q.qualifying_income_last_return.q" data-var="">What was your self-employed and property income on that return, before expenses?</legend>
+    <span class="hint" data-i18n="fc.q.qualifying_income_last_return.help" data-var="">Used only to see if Making Tax Digital applies to you.</span>
+    <label class="field"><span class="sr" data-i18n="fc.q.qualifying_income_last_return.q">What was your self-employed and property income on that return, before expenses?</span><span class="fcmoney">£<input type="number" inputmode="decimal" min="0" step="0.01" name="qualifying_income_last_return" autocomplete="off"></span></label>
+    <label class="check"><input type="checkbox" name="qualifying_income_last_return__ns"><span data-i18n="fc.page.amount_not_sure">I&#x27;m not sure of the amount</span></label>
+  </fieldset>
+</section>
+
+    <p class="error" id="fc-missing" role="alert" hidden></p>
+    <div class="two">
+      <button type="button" class="btn secondary" id="fc-back" data-i18n="fc.page.back">Back</button>
+      <button type="button" class="btn" id="fc-next" data-i18n="fc.page.next">Next</button>
+    </div>
+  </form>
+
+  <div id="fc-wait" class="stack" hidden><div class="spinner" aria-hidden="true"></div></div>
+  <section id="fc-result" class="stack" aria-live="polite" hidden></section>
+
+  <p class="callout"><strong data-i18n="footer.not_hmrc">We are not HMRC.</strong> <span data-i18n="footer.disclaimer">This is a self-help tool, not personal tax advice. Complex cases are referred to a qualified accountant.</span></p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="footer.trading_name_full">Tax Letter Sorted is a trading name of Accounted4Tax Ltd, registered in England and Wales, company number 16438537. Registered office: 128 City Road, London, EC1V 2NX.</p>
+    <nav aria-label="Footer">
+      <a href="../privacy.html" data-i18n="common.privacy">Privacy Policy</a>
+      <a href="../terms.html" data-i18n="common.terms">Terms</a>
+      <a id="contact" href="mailto:letters@accounted4tax.co.uk" data-i18n="common.contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+<script src="../js/checker.js?v=20261203a"></script>
+</body>
+</html>

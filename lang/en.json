@@ -1374,7 +1374,12 @@
       "amount_not_sure": "I'm not sure of the amount",
       "section": "Section {n} of {total}",
       "back": "Back",
-      "next": "Next"
+      "next": "Next",
+      "check_again": "Check again",
+      "missing": "Please answer the questions marked in red.",
+      "error_server": "Something went wrong. Please try again.",
+      "error_unavailable": "The checker isn't available right now. Please try again later.",
+      "contact_us": "Contact us"
     },
     "sections": {
       "1": "Your Self Assessment status",

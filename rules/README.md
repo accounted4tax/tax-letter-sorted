@@ -14,4 +14,8 @@ One JSON file per HMRC letter type, agreed with Eduard Husaru MAAT. The app read
 | ct-late-filing.json | Corporation Tax late filing penalty – appeal letter |
 | companies-house-late-filing.json | Companies House late filing penalty (not HMRC) – appeal letter |
 
+## "Do I need a tax return?" checker
+
+`filing-check-rules.json` holds every rule for the filing checker in one file: version 1.0, approved by Eduard on 3 December 2026, for 2025-26 and 2026-27. Each rule carries its ID, name, tax years, GOV.UK source, date checked, plain-English explanation, questions, result, limitations, status and version. Fixed rules only – no AI. A tax year missing from `tax_years_approved` is never checked with another year's rules.
+
 Backups: Google Drive › Tax Letter Sorted › Rules library.

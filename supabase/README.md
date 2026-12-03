@@ -41,3 +41,4 @@ Admin sign-in: Supabase Auth email + password; the user must be created in the d
 - 024_mtd_letter_type – applied 10 Nov 2026
 - 025_filing_checker – applied 3 Dec 2026 (Claude). Filing checker tables: checker_rule_sets, filing_checks (answers temporary, delete_after +30 days), filing_check_results (result + rules version used). RLS on, no public policies. Checked in pg_constraint.
 - 026_filing_rules_v1 – applied 3 Dec 2026 (Claude). Rules v1.0 (20 rules, 2025-26 and 2026-27) loaded from rules/filing-check-rules.json, approved by Eduard 3 Dec 2026.
+Edge function added 3 Dec 2026: filing-check v1 (filing checker: years / check / get). Rules engine in filing-check/engine.ts, 65 tests in engine.test.ts (run: node --experimental-strip-types engine.test.ts). Live test FC-0001 (made-up sole trader) → return_likely, rules v1.0.

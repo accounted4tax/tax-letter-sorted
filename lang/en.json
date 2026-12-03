@@ -100,7 +100,14 @@
       "q5": "What happens to the letter I upload?",
       "a5": "If you only want the explanation, your letter is deleted automatically within 24 hours. Your data is never sold. See our Privacy Policy for details."
     },
-    "letters_all": "See our guides to HMRC and Companies House letters →"
+    "letters_all": "See our guides to HMRC and Companies House letters →",
+    "steps_title": "Sorted in 3 simple steps",
+    "s1_title": "Upload your letter",
+    "s1_text": "Take a photo or upload the PDF. We read it for you in seconds.",
+    "s2_title": "Understand it",
+    "s2_text": "We explain what it means in plain English or Romanian – no jargon – with your key dates and deadlines.",
+    "s3_title": "Know your options",
+    "s3_text": "We show you what to do next: pay, reply, or appeal a penalty if you had a good reason. If an appeal won't work, we tell you honestly."
   },
   "upload": {
     "step": "Upload",

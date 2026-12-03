@@ -13,7 +13,14 @@
       "Self Assessment and Corporation Tax returns: 'declarația fiscală anuală'. Company annual accounts (Companies House): 'bilanțul financiar anual' (Eduard, 31 Oct 2026)."
     ],
     "to_review": [
-      "home.letters_all"
+      "home.letters_all",
+      "home.steps_title",
+      "home.s1_title",
+      "home.s1_text",
+      "home.s2_title",
+      "home.s2_text",
+      "home.s3_title",
+      "home.s3_text"
     ]
   },
   "common": {
@@ -108,7 +115,14 @@
       "q5": "Ce se întâmplă cu scrisoarea pe care o încarc?",
       "a5": "Dacă doriți doar explicația, scrisoarea se șterge automat în 24 de ore. Datele dvs. nu sunt vândute niciodată. Detalii în Politica de confidențialitate."
     },
-    "letters_all": "Vedeți ghidurile noastre despre scrisorile HMRC și Companies House →"
+    "letters_all": "Vedeți ghidurile noastre despre scrisorile HMRC și Companies House →",
+    "steps_title": "Rezolvat în 3 pași simpli",
+    "s1_title": "Încărcați scrisoarea",
+    "s1_text": "Faceți o poză sau încărcați PDF-ul. O citim noi pentru dvs., în câteva secunde.",
+    "s2_title": "Înțelegeți ce scrie",
+    "s2_text": "Vă explicăm pe înțeles, în română sau engleză – fără termeni complicați – ce înseamnă scrisoarea, plus datele și termenele importante.",
+    "s3_title": "Aflați ce opțiuni aveți",
+    "s3_text": "Vă arătăm ce aveți de făcut: să plătiți, să răspundeți sau să contestați o amendă dacă ați avut un motiv întemeiat. Dacă o contestație nu are șanse, vă spunem sincer."
   },
   "upload": {
     "step": "Încărcare",

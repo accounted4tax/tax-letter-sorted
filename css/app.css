@@ -162,3 +162,9 @@ footer a{color:#fff;min-height:44px;display:flex;align-items:center}
 .mtddlg .mtdplan{margin-bottom:12px}
 .mtddlg .plist{margin-top:6px}
 .mtddlg .btn{width:100%;min-height:46px}
+.howcards{display:grid;gap:12px}
+@media (min-width:640px){.howcards{grid-template-columns:repeat(3,1fr)}}
+.howcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.45}
+.howcard i{width:32px;height:32px;border-radius:16px;background:var(--teal-tint);color:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;font-style:normal;margin-bottom:4px}
+.howcard b{font-size:16px}
+.howcard span{color:var(--soft)}

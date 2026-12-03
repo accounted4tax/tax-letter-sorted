@@ -1355,6 +1355,238 @@
     "missed_returns": "{year} is an earlier year. If you missed a tax return for it, we can help you catch up — get a fixed quote.",
     "penalty_letter_link": "Got a penalty letter? Get it explained free",
     "save_result": "Email me this result (private link)",
-    "marketing_box": "Send me occasional tax tips and offers from Accounted4Tax. You can unsubscribe at any time."
+    "marketing_box": "Send me occasional tax tips and offers from Accounted4Tax. You can unsubscribe at any time.",
+    "_questions_approved": "Question wording approved by Eduard, 3 Dec 2026",
+    "page": {
+      "title": "Do I need to file a tax return?",
+      "intro": "Answer a few short questions to see whether you're likely to need a Self Assessment tax return. It's free, takes about 5 minutes, and you don't need to give your name.",
+      "trust": "Rules checked against GOV.UK by a qualified accountant (MAAT). Last reviewed {date}.",
+      "year_q": "Which tax year are you checking?",
+      "year_help": "A tax year runs from 6 April to 5 April. If you're filing now (before 31 January), it's usually the year that ended last April.",
+      "year_option": "{start} to {end}",
+      "year_missed_suffix": " – for a missed return",
+      "start": "Start the check",
+      "submit": "See my result",
+      "yes": "Yes",
+      "no": "No",
+      "not_sure": "I'm not sure",
+      "partly": "Partly",
+      "amount_not_sure": "I'm not sure of the amount",
+      "section": "Section {n} of {total}",
+      "back": "Back",
+      "next": "Next"
+    },
+    "sections": {
+      "1": "Your Self Assessment status",
+      "2": "Work and side income",
+      "3": "Property",
+      "4": "Selling things",
+      "5": "Savings and investments",
+      "6": "Family",
+      "7": "Other income and roles",
+      "8": "If you already file"
+    },
+    "q": {
+      "registered_for_sa": {
+        "q": "Are you registered for Self Assessment, with a UTR (Unique Taxpayer Reference) that is still active?",
+        "help": "Your UTR is a 10-digit number on letters from HMRC about Self Assessment. Answer No if HMRC has closed your Self Assessment record."
+      },
+      "hmrc_asked": {
+        "q": "Has HMRC asked you to send a tax return for this tax year?",
+        "help": "For example a \"notice to file\" letter, or an email or message in your HMRC account."
+      },
+      "penalty_letter": {
+        "q": "Have you also received a penalty letter for this year?",
+        "help": ""
+      },
+      "self_employed": {
+        "q": "Were you self-employed (a sole trader) at any time in this tax year?",
+        "help": "Working for yourself, not as an employee, for example as a driver, cleaner, hairdresser or tradesperson."
+      },
+      "trading_takings": {
+        "q": "What were your total takings for the year, before expenses?",
+        "help": "All money received from your self-employment, before taking off any costs."
+      },
+      "wants_to_claim": {
+        "q": "Do you want to claim a loss or expenses, or pay voluntary National Insurance?",
+        "help": "Only matters if your takings were £{allowance} or less."
+      },
+      "cis_subcontractor": {
+        "q": "Did you work as a subcontractor under the Construction Industry Scheme (CIS)?",
+        "help": "Your contractor takes tax off your pay and gives you CIS statements."
+      },
+      "cis_gross_pay": {
+        "q": "What was your gross pay for the year, before CIS deductions?",
+        "help": "The total on your CIS statements before tax was taken off."
+      },
+      "side_activity": {
+        "q": "Which of these did you do to earn money outside a job? (tick all that apply)",
+        "help": "",
+        "options": {
+          "none": "None of these",
+          "own_unwanted_items": "Sold my own unwanted belongings",
+          "buy_to_resell": "Bought things to resell",
+          "make_to_sell": "Made things to sell",
+          "gig_or_services": "Gig work or services (delivery, taxi, freelance, cleaning, etc.)",
+          "not_sure": "I'm not sure how to describe it"
+        }
+      },
+      "side_takings": {
+        "q": "What were your total takings from these, before expenses?",
+        "help": "Include sales on Vinted, eBay, Etsy, Depop and similar sites, and payments from apps."
+      },
+      "tips_outside_payroll": {
+        "q": "Did you receive tips or commission that were not taxed through your employer's payroll?",
+        "help": "For example cash tips, or tips paid to you directly by customers or an app."
+      },
+      "rents_property": {
+        "q": "Did you rent out a property or land (not a room in your own home)?",
+        "help": "Include your share if you own it jointly. Property abroad counts as foreign income (question 7.2)."
+      },
+      "gross_rent": {
+        "q": "What was your share of the rent for the year, before expenses?",
+        "help": ""
+      },
+      "room_in_main_home": {
+        "q": "Did you let a room in the home you live in?",
+        "help": "For example a lodger."
+      },
+      "room_furnished": {
+        "q": "Was the room furnished?",
+        "help": ""
+      },
+      "room_receipts": {
+        "q": "What did you receive in total for the year, including any meals or cleaning?",
+        "help": ""
+      },
+      "room_income_shared": {
+        "q": "Did anyone else also receive rent from letting in the same home?",
+        "help": "For example a partner or joint owner."
+      },
+      "sold_shares": {
+        "q": "Did you sell shares or investment funds that were not in an ISA or pension?",
+        "help": ""
+      },
+      "total_gains": {
+        "q": "What were your total gains, after any losses?",
+        "help": "Gain = what you sold for, minus what you paid and costs of buying and selling."
+      },
+      "total_proceeds": {
+        "q": "What was the total you sold them for?",
+        "help": ""
+      },
+      "crypto_disposals": {
+        "q": "Did you sell, swap, spend or give away any crypto?",
+        "help": "Swapping one crypto for another counts."
+      },
+      "crypto_gain_known": {
+        "q": "Do you know your total gain on crypto?",
+        "help": ""
+      },
+      "crypto_gain": {
+        "q": "What was your total crypto gain?",
+        "help": ""
+      },
+      "crypto_income": {
+        "q": "Did you receive crypto as pay, or from mining or staking?",
+        "help": ""
+      },
+      "sold_uk_property": {
+        "q": "Did you sell a property or land in the UK?",
+        "help": ""
+      },
+      "main_home_throughout": {
+        "q": "Was it your main home for the whole time you owned it?",
+        "help": "\"Partly\" means you let it out, used part of it only for business, or lived elsewhere for a time."
+      },
+      "gain_after_relief": {
+        "q": "What was your gain, after any relief for the time it was your home?",
+        "help": ""
+      },
+      "savings_or_dividends": {
+        "q": "Did you get savings interest (not in an ISA) or dividends from shares?",
+        "help": ""
+      },
+      "savings_interest": {
+        "q": "How much savings interest did you get in the year?",
+        "help": "Enter 0 if none."
+      },
+      "dividends": {
+        "q": "How much did you get in dividends?",
+        "help": "Enter 0 if none."
+      },
+      "savings_over_allowance": {
+        "q": "Was it more than your tax-free allowances?",
+        "help": "If you're not sure, choose \"I'm not sure\"."
+      },
+      "child_benefit_household": {
+        "q": "Did you or your partner get Child Benefit?",
+        "help": ""
+      },
+      "income_over_hicbc": {
+        "q": "Was your income more than £{threshold} this year?",
+        "help": "Income before tax, including work, rent, savings and dividends."
+      },
+      "higher_earner": {
+        "q": "Was your income higher than your partner's?",
+        "help": "Answer Yes if you have no partner."
+      },
+      "has_paye_income": {
+        "q": "Do you have a job or pension taxed through PAYE?",
+        "help": ""
+      },
+      "general_partner": {
+        "q": "Were you a partner in a general business partnership?",
+        "help": "Not a limited company or LLP."
+      },
+      "foreign_income": {
+        "q": "Did you have any income from outside the UK?",
+        "help": "For example wages, rent, pensions or interest from abroad."
+      },
+      "director": {
+        "q": "Are you a director of a limited company?",
+        "help": ""
+      },
+      "director_dividends": {
+        "q": "Did you receive dividends from the company?",
+        "help": ""
+      },
+      "director_other_items": {
+        "q": "Do you have a director's loan account, untaxed pay or company benefits (like a car)?",
+        "help": ""
+      },
+      "already_files": {
+        "q": "Did you send a tax return last year?",
+        "help": ""
+      },
+      "qualifying_income_last_return": {
+        "q": "What was your self-employed and property income on that return, before expenses?",
+        "help": "Used only to see if Making Tax Digital applies to you."
+      }
+    },
+    "topic": {
+      "S2.hmrc_asked_unsure": "whether HMRC has asked you to file",
+      "S2.self_employed": "whether you were self-employed",
+      "S2.trading_takings": "your self-employed takings",
+      "S2.cis_gross_pay": "your CIS gross pay",
+      "S2.side_takings": "your takings from selling or side work",
+      "S2.tips": "tips or commission paid outside payroll",
+      "S2.rents_property": "whether you rented out property",
+      "S2.gross_rent": "your rental income",
+      "S2.room_in_main_home": "whether you let a room in your home",
+      "S2.room_details": "the details of the room you let",
+      "S2.room_receipts": "your income from the room you let",
+      "S2.sold_shares": "whether you sold shares or funds",
+      "S2.total_gains": "your gains on shares or funds",
+      "S2.total_proceeds": "the total you sold shares or funds for",
+      "S2.sold_uk_property": "whether you sold a UK property",
+      "S2.savings_or_dividends": "whether you had savings interest or dividends",
+      "S2.savings_amounts": "the amount of your savings interest or dividends",
+      "S2.child_benefit": "whether Child Benefit is paid in your household",
+      "S2.hicbc": "your income compared with the Child Benefit threshold",
+      "S2.general_partner": "whether you were a partner in a partnership",
+      "S2.director": "whether you are a company director",
+      "S2.director_dividends": "whether you received dividends as a director"
+    }
   }
 }

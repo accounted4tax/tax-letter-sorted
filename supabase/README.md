@@ -38,3 +38,6 @@ Admin sign-in: Supabase Auth email + password; the user must be created in the d
 - 021_drive_not_proceeded – applied 4 Nov 2026 (pg_cron drive-not-proceeded-monthly)
 - 022_practice_quotes – applied 6 Nov 2026 (practice_quotes, practice_quote_seq; pg_cron practice-quote-reminders hourly)
 - 023_practice_quote_periods – applied 6 Nov 2026 (practice_quotes.periods)
+- 024_mtd_letter_type – applied 10 Nov 2026
+- 025_filing_checker – applied 3 Dec 2026 (Claude). Filing checker tables: checker_rule_sets, filing_checks (answers temporary, delete_after +30 days), filing_check_results (result + rules version used). RLS on, no public policies. Checked in pg_constraint.
+- 026_filing_rules_v1 – applied 3 Dec 2026 (Claude). Rules v1.0 (20 rules, 2025-26 and 2026-27) loaded from rules/filing-check-rules.json, approved by Eduard 3 Dec 2026.

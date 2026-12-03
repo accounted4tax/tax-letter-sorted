@@ -20,3 +20,16 @@ Dropdowns and code must use exactly these values. Re-run the pg_constraint check
 | funnel_events.step | home, uploaded, recognised, explanation, questions_started, questions_finished, outcome, option_chosen, stripe_opened, paid, approved, downloaded, callback_requested, help_requested |
 
 Storage buckets (all private): letters, evidence, id-docs (10 MB), appeals (5 MB, PDF only).
+
+## Filing checker (checked from pg_constraint, 3 Dec 2026)
+
+| Table.column | Allowed values |
+|---|---|
+| filing_checks.language | en, ro, pl, bg, lt, ar, ur |
+| filing_checks.entry_page | main, side-income, selling-online, ro-main, letter-link |
+| filing_checks.route | checker, not_reviewed_year, missed_returns |
+| filing_checks.product | free, option2, option3, sa_registration, first_return, bundle, mtd, missed_returns |
+| filing_checks.tax_year | format YYYY-YY, e.g. 2025-26 (not a fixed list, so new years work) |
+| filing_check_results.result_type | hmrc_asked_to_file, return_likely, review_recommended, may_need_action, other_reporting_issue, more_info_needed, no_requirement_indicated |
+| filing_check_results.completeness | 0 to 100 |
+| checker_rule_sets.status | draft, approved, retired (approved needs approved_by and approved_on) |

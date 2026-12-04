@@ -1,7 +1,7 @@
 // Tests for the filing checker rules engine – one or more per rule, with made-up people.
 // Run here with:  node --experimental-strip-types engine.test.ts
 import { readFileSync } from "node:fs";
-import { runCheck, taxYearOptions, defaultTaxYear, routeForYear, validateAnswers } from "./engine.ts";
+import { runCheck, taxYearOptions, defaultTaxYear, routeForYear, validateAnswers, expandTicks, checkDates } from "./engine.ts";
 
 const rules = JSON.parse(readFileSync(new URL("../../../rules/filing-check-rules.json", import.meta.url), "utf8"));
 const TODAY = new Date("2026-12-03T12:00:00Z");
@@ -126,6 +126,55 @@ t("Year never reuses another year's rules", (() => { try { runCheck(rules, "2027
 t("Unknown question rejected", validateAnswers({ ni_number: "AB123456C" }).errors, ["unknown:ni_number"]);
 t("Bad value rejected", validateAnswers({ self_employed: "maybe" }).errors, ["bad:self_employed"]);
 t("Negative amount rejected", validateAnswers({ trading_takings: -5 }).errors, ["bad:trading_takings"]);
+
+// ===== v1.1 tick-box start =====
+const T4 = new Date("2026-12-04T12:00:00Z");
+const tick = (why: string[], extra: Record<string, unknown> = {}, year = Y, today = T4) => {
+  const v = validateAnswers({ why, ...extra });
+  const x = expandTicks(v.answers);
+  const errs = [...v.errors, ...x.errors, ...checkDates(x.answers, today)];
+  if (errs.length) return { errors: errs } as any;
+  return runCheck(rules, year, x.answers, today);
+};
+t("v1.1 rules file is version 1.1", rules.version, "1.1");
+t("Tick: None of these → accountant review", tick(["none"]).result_type, "review_recommended");
+t("Tick: None of these → S2.none_ticked reason", has(tick(["none"]), "S2.none_ticked"), true);
+t("Tick: None + another box → error", tick(["none", "rent"]).errors, ["none_with_others"]);
+t("Tick: nothing ticked → refused", tick([]).errors, ["bad:why"]);
+t("Tick: only tips → may need action, unticked = No (no 'more info')", tick(["tips"]).result_type, "may_need_action");
+t("Tick: self-employed £5,000 → return likely", tick(["self_employed"], { trading_takings: 5000, wants_to_claim: "no" }).result_type, "return_likely");
+t("Tick: follow-up for an unticked box is ignored", tick(["tips"], { trading_takings: 50000 }).result_type, "may_need_action");
+t("Tick: Vinted reseller £2,500 → return likely", tick(["side_income"], { side_activity: ["buy_to_resell"], side_takings: 2500 }).result_type, "return_likely");
+t("Tick: interest only £12,000 → return likely (dividends set to 0)", tick(["interest"], { savings_interest: 12000, savings_over_allowance: "yes" }).result_type, "return_likely");
+t("Tick: dividends only £400 within allowance → no requirement", tick(["dividends"], { dividends: 400, savings_over_allowance: "no" }).result_type, "no_requirement_indicated");
+t("Tick: Child Benefit box, PAYE, higher earner → may need action", tick(["child_benefit"], { higher_earner: "yes", has_paye_income: "yes" }).result_type, "may_need_action");
+t("Tick: crypto box, staking only → review", tick(["crypto"], { crypto_disposals: "no", crypto_income: "yes" }).result_type, "review_recommended");
+t("Tick: penalty letter → letter explainer flag", tick(["penalty_letter"]).flags.includes("link_letter_explainer"), true);
+t("Tick: director with dividends → return likely", tick(["director"], { director_dividends: "yes", director_other_items: "no" }).result_type, "return_likely");
+
+// S0 v1.1 – Eduard's worked examples (checked on 4 Dec 2026)
+const ex1 = tick(["registered"], { registration_date: "2026-11-12", start_date_given: "same_day" });
+t("S0 ex1: registered 12 Nov 2026 same day, checking 2025/26 → not covered", has(ex1, "S0.starts_later"), true);
+t("S0 ex1: → no requirement indicated (other boxes decide)", ex1.result_type, "no_requirement_indicated");
+t("S0 ex1: return needed from 2026/27", ex1.reasons.find((r: any) => r.key === "S0.starts_later").params.start_year, "2026/27");
+const ex2 = tick(["registered"], { registration_date: "2026-11-01", start_date_given: "different", start_date: "2025-06-01" });
+t("S0 ex2: backdated start 1 June 2025 → HMRC expects 2025/26", ex2.result_type, "hmrc_asked_to_file");
+t("S0 ex2: years list", ex2.reasons.find((r: any) => r.key === "S0.years_list").params.years, "2025/26");
+t("S0 ex2: checking 2026/27 → years 2025/26, 2026/27", tick(["registered"], { registration_date: "2026-11-01", start_date_given: "different", start_date: "2025-06-01" }, "2026-27").reasons.find((r: any) => r.key === "S0.years_list").params.years, "2025/26, 2026/27");
+const ex3 = tick(["registered"], { registration_date: "2024-04-05", start_date_given: "different", start_date: "2024-04-10" });
+t("S0 ex3: registered 5 Apr 2024, start 10 Apr 2024 → years 2024/25, 2025/26", ex3.reasons.find((r: any) => r.key === "S0.years_list").params.years, "2024/25, 2025/26");
+t("S0 ex3: 2024/25 shown as missed", ex3.reasons.find((r: any) => r.key === "S0.missed").params.missed, "2024/25");
+t("S0 ex3: check 2023/24 in business tax account", ex3.reasons.find((r: any) => r.key === "S0.check_reg_year").params.reg_year, "2023/24");
+t("S0 ex4: start more than 30 days after registration → error", tick(["registered"], { registration_date: "2026-03-03", start_date_given: "different", start_date: "2026-05-10" }).errors, ["start_more_than_30_days_after_registration"]);
+t("S0: start exactly 30 days after registration → allowed", tick(["registered"], { registration_date: "2026-03-03", start_date_given: "different", start_date: "2026-04-02" }).errors, undefined);
+t("S0: registration date in the future → error", tick(["registered"], { registration_date: "2027-01-10", start_date_given: "same_day" }).errors, ["registration_in_future"]);
+t("S0: registration date missing → error", tick(["registered"], { start_date_given: "same_day" }).errors, ["registration_date_missing"]);
+const dr = tick(["registered"], { registration_date: "2025-09-01", start_date_given: "dont_remember" });
+t("S0: don't remember → registration date used, HMRC expects 2025/26", dr.result_type, "hmrc_asked_to_file");
+t("S0: don't remember → note to check", has(dr, "S0.dont_remember"), true);
+t("S0: registered + MTD existing filer £35k → MTD offer", tick(["registered"], { registration_date: "2019-05-01", start_date_given: "same_day", already_files: "yes", qualifying_income_last_return: 35000 }).flags.includes("mtd_offer"), true);
+t("S0: long-registered → missed years flag", tick(["registered"], { registration_date: "2019-05-01", start_date_given: "same_day" }).flags.includes("missed_returns"), true);
+t("S0 shown first, before other reasons", tick(["registered", "foreign_income" as any].slice(0, 1).concat(["abroad"]), { registration_date: "2025-09-01", start_date_given: "same_day" }).reasons[0].rule, "S0");
 
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

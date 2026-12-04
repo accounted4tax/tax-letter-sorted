@@ -13,7 +13,13 @@ export const RESULT_RANK: Record<string, number> = {
 
 // ---------- the questions (ids, allowed answers, follow-ups) ----------
 const YN = ["yes", "no", "not_sure"];
-export const QUESTIONS: Record<string, { type: "choice" | "amount" | "multi"; options?: string[]; gate?: boolean; onlyIf?: [string, string[]] }> = {
+export const TICK_BOXES = ["registered", "hmrc_asked", "penalty_letter", "self_employed", "cis", "side_income", "tips", "rent", "room", "shares", "crypto", "property_sale", "interest", "dividends", "child_benefit", "partnership", "abroad", "director", "none"];
+
+export const QUESTIONS: Record<string, { type: "choice" | "amount" | "multi" | "date"; options?: string[]; gate?: boolean; onlyIf?: [string, string[]] }> = {
+  why:                      { type: "multi", options: TICK_BOXES },
+  registration_date:        { type: "date" },
+  start_date_given:         { type: "choice", options: ["same_day", "different", "dont_remember"] },
+  start_date:               { type: "date" },
   registered_for_sa:        { type: "choice", options: YN, gate: true },
   hmrc_asked:               { type: "choice", options: YN, gate: true },
   penalty_letter:           { type: "choice", options: ["yes", "no"] },
@@ -71,6 +77,8 @@ export function validateAnswers(raw: unknown): { answers: Obj; errors: string[] 
     if (!q) { errors.push("unknown:" + k); continue; }
     if (q.type === "choice") {
       if (typeof v === "string" && q.options!.includes(v)) answers[k] = v; else errors.push("bad:" + k);
+    } else if (q.type === "date") {
+      if (typeof v === "string" && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(v) && !isNaN(Date.parse(v + "T00:00:00Z"))) answers[k] = v; else errors.push("bad:" + k);
     } else if (q.type === "multi") {
       const arr = Array.isArray(v) ? v : [v];
       if (arr.length && arr.length <= q.options!.length && arr.every((x) => typeof x === "string" && q.options!.includes(x))) answers[k] = [...new Set(arr)];
@@ -84,8 +92,71 @@ export function validateAnswers(raw: unknown): { answers: Obj; errors: string[] 
   return { answers, errors };
 }
 
+// Tick-box start (rules v1.1): ticked boxes switch on their questions, unticked boxes count as "No".
+const BOX_ANSWERS: Record<string, Obj> = {
+  registered: { registered_for_sa: "yes" }, hmrc_asked: { hmrc_asked: "yes" }, penalty_letter: { penalty_letter: "yes" },
+  self_employed: { self_employed: "yes" }, cis: { cis_subcontractor: "yes" }, tips: { tips_outside_payroll: "yes" },
+  rent: { rents_property: "yes" }, room: { room_in_main_home: "yes" }, shares: { sold_shares: "yes" },
+  property_sale: { sold_uk_property: "yes" }, child_benefit: { child_benefit_household: "yes", income_over_hicbc: "yes" },
+  partnership: { general_partner: "yes" }, abroad: { foreign_income: "yes" }, director: { director: "yes" },
+};
+const GATE_DEFAULTS: Obj = {
+  registered_for_sa: "no", hmrc_asked: "no", self_employed: "no", cis_subcontractor: "no", side_activity: ["none"],
+  tips_outside_payroll: "no", rents_property: "no", room_in_main_home: "no", sold_shares: "no", crypto_disposals: "no",
+  crypto_income: "no", sold_uk_property: "no", savings_or_dividends: "no", child_benefit_household: "no",
+  general_partner: "no", foreign_income: "no", director: "no",
+};
+
+export function expandTicks(a: Obj): { answers: Obj; errors: string[] } {
+  if (!Array.isArray(a.why)) return { answers: a, errors: [] };
+  const why: string[] = a.why, errors: string[] = [];
+  if (!why.length) errors.push("no_box_ticked");
+  if (why.includes("none") && why.length > 1) errors.push("none_with_others");
+  const out: Obj = { ...GATE_DEFAULTS };
+  for (const box of why) Object.assign(out, BOX_ANSWERS[box] ?? {});
+  // follow-up answers only count for boxes that are ticked
+  const keep = (keys: string[], box: string) => { if (why.includes(box)) keys.forEach((k) => { if (a[k] !== undefined) out[k] = a[k]; }); };
+  keep(["registration_date", "start_date_given", "start_date", "already_files", "qualifying_income_last_return"], "registered");
+  keep(["trading_takings", "wants_to_claim"], "self_employed");
+  keep(["cis_gross_pay"], "cis");
+  keep(["side_activity", "side_takings"], "side_income");
+  keep(["gross_rent"], "rent");
+  keep(["room_furnished", "room_receipts", "room_income_shared"], "room");
+  keep(["total_gains", "total_proceeds"], "shares");
+  keep(["crypto_disposals", "crypto_gain_known", "crypto_gain", "crypto_income"], "crypto");
+  keep(["main_home_throughout", "gain_after_relief"], "property_sale");
+  keep(["higher_earner", "has_paye_income"], "child_benefit");
+  keep(["director_dividends", "director_other_items"], "director");
+  if (why.includes("side_income") && (!Array.isArray(a.side_activity) || a.side_activity.includes("none"))) out.side_activity = a.side_activity ?? [];
+  if (why.includes("interest") || why.includes("dividends")) {
+    out.savings_or_dividends = "yes";
+    out.savings_interest = why.includes("interest") ? a.savings_interest : 0;
+    out.dividends = why.includes("dividends") ? a.dividends : 0;
+    if (a.savings_over_allowance !== undefined) out.savings_over_allowance = a.savings_over_allowance;
+  }
+  out.why = why;
+  return { answers: out, errors };
+}
+
+const DAY = 86400000;
+// Registration checks: start date at most 30 days after registration; registration not in the future.
+export function checkDates(a: Obj, today: Date): string[] {
+  if (a.registered_for_sa !== "yes" || !Array.isArray(a.why)) return [];
+  const errs: string[] = [];
+  if (!a.registration_date) return ["registration_date_missing"];
+  const reg = Date.parse(a.registration_date + "T00:00:00Z");
+  if (reg > today.getTime()) errs.push("registration_in_future");
+  if (!a.start_date_given) errs.push("start_date_given_missing");
+  if (a.start_date_given === "different") {
+    if (!a.start_date) errs.push("start_date_missing");
+    else if (Date.parse(a.start_date + "T00:00:00Z") - reg > 30 * DAY) errs.push("start_more_than_30_days_after_registration");
+  }
+  return errs;
+}
+
 // ---------- tax years ----------
 export function taxYearLabel(start: number) { return `${start}-${String((start + 1) % 100).padStart(2, "0")}`; }
+export function taxYearShow(start: number) { return `${start}/${String((start + 1) % 100).padStart(2, "0")}`; }
 function startOf(ty: string) { return Number(ty.slice(0, 4)); }
 
 // Tax year that contains the date (6 April to 5 April).
@@ -142,8 +213,26 @@ export function runCheck(ruleSet: Obj, taxYear: string, answers: Obj, today: Dat
   const yes = (k: string) => a[k] === "yes";
 
   // S0 / S1 – shown first
-  if (yes("registered_for_sa")) add({ rule: "S0", result: "hmrc_asked_to_file", reason: "S0.registered" });
+  const tyStart = startOf(taxYear);
+  if (yes("registered_for_sa") && a.registration_date) {
+    // v1.1: HMRC expects a return from the tax year of the start date given to HMRC, and every year after.
+    const startIso = a.start_date_given === "different" && a.start_date ? a.start_date : a.registration_date;
+    const startTy = currentTaxYearStart(new Date(startIso + "T12:00:00Z"));
+    const regTy = currentTaxYearStart(new Date(a.registration_date + "T12:00:00Z"));
+    if (startTy <= tyStart) {
+      add({ rule: "S0", result: "hmrc_asked_to_file", reason: "S0.covers", params: { start: startIso, start_year: taxYearShow(startTy), year: taxYearShow(tyStart) } });
+      const list: string[] = [], missed: string[] = [];
+      for (let s = startTy; s <= tyStart; s++) { list.push(taxYearShow(s)); if (onlineDeadline(taxYearLabel(s)) < today) missed.push(taxYearShow(s)); }
+      add({ rule: "S0", result: "adds_note", reason: "S0.years_list", params: { years: list.join(", ") } });
+      if (missed.length) add({ rule: "S0", result: "adds_note", reason: "S0.missed", params: { missed: missed.join(", ") }, flags: ["missed_returns"] });
+    } else {
+      add({ rule: "S0", result: "adds_note", reason: "S0.starts_later", params: { start: startIso, start_year: taxYearShow(startTy), year: taxYearShow(tyStart) } });
+    }
+    if (regTy < startTy) add({ rule: "S0", result: "adds_note", reason: "S0.check_reg_year", params: { reg_year: taxYearShow(regTy) } });
+    if (a.start_date_given === "dont_remember") add({ rule: "S0", result: "adds_note", reason: "S0.dont_remember" });
+  } else if (yes("registered_for_sa")) add({ rule: "S0", result: "hmrc_asked_to_file", reason: "S0.registered" });
   else if (unsure("registered_for_sa")) add({ rule: "S0", result: "more_info_needed", reason: "S0.check_account" });
+  if (Array.isArray(a.why) && a.why.includes("none")) add({ rule: "S2", result: "review_recommended", reason: "S2.none_ticked" });
   if (yes("hmrc_asked")) add({ rule: "S1", result: "hmrc_asked_to_file", reason: "S1.asked" });
   else if (unsure("hmrc_asked")) add({ rule: "S2", result: "more_info_needed", reason: "S2.hmrc_asked_unsure" });
   if (a.penalty_letter === "yes") add({ rule: "S1", result: "hmrc_asked_to_file", reason: "S1.penalty_letter", flags: ["link_letter_explainer"] });

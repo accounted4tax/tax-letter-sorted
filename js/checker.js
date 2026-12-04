@@ -6,7 +6,7 @@
   var cfg = window.TLS_CONFIG;
   var BASE = document.documentElement.getAttribute("data-base") || "";
   var FN = cfg.functionsUrl + "/filing-check";
-  var lang = "en", dict = null, english = null, rules = null, years = [], lastResult = null, current = 1;
+  var lang = "en", dict = null, english = null, rules = null, years = [], lastResult = null, step = "why";
   var $ = function (id) { return document.getElementById(id); };
 
   // ---------- helpers ----------
@@ -61,7 +61,8 @@
   // ---------- show / hide follow-up questions ----------
   function answerOf(q) {
     var name = q.getAttribute("data-q"), type = q.getAttribute("data-type");
-    if (type === "multi") {
+    if (type === "date") { var dv = q.querySelector("input[type=date]").value; return dv || undefined; }
+    if (type === "multi" || type === "why") {
       var vals = []; q.querySelectorAll('input[type=checkbox]:checked').forEach(function (i) { vals.push(i.value); });
       return vals.length ? vals : undefined;
     }
@@ -73,7 +74,10 @@
     }
     var c = q.querySelector("input:checked"); return c ? c.value : undefined;
   }
+  function ticked() { var v = []; document.querySelectorAll('input[name="why"]:checked').forEach(function (i) { v.push(i.value); }); return v; }
+  function groupShown(g) { var t = ticked(); return g.getAttribute("data-box").split("|").some(function (b) { return t.indexOf(b) > -1; }); }
   function visible(q) {
+    var g = q.closest(".fcgroup"); if (g && !groupShown(g)) return false;
     var cond = q.getAttribute("data-if"); if (!cond) return true;
     var parts = cond.split(":"), parent = document.querySelector('[data-q="' + parts[0] + '"]');
     if (!parent || !visible(parent)) return false;
@@ -82,39 +86,53 @@
     return want.indexOf(a) > -1;
   }
   function refresh() {
+    document.querySelectorAll(".fcgroup").forEach(function (g) { g.hidden = !groupShown(g); });
     document.querySelectorAll("fieldset.q[data-if]").forEach(function (q) { q.hidden = !visible(q); });
   }
 
-  // ---------- sections ----------
-  function sections() {
-    return Array.prototype.filter.call(document.querySelectorAll(".fcsec"), function (s) {
-      return Array.prototype.some.call(s.querySelectorAll("fieldset.q"), visible);
-    });
+  // ---------- steps: tick boxes, then follow-up questions for the boxes ticked ----------
+  function hasFollowUps() { return Array.prototype.some.call(document.querySelectorAll(".fcgroup"), groupShown); }
+  function totalSteps() { return hasFollowUps() ? 2 : 1; }
+  function labels() {
+    var n = step === "why" ? 1 : 2, total = totalSteps();
+    $("fc-progress").textContent = fill(t("fc.page.section"), { n: n, total: total });
+    $("fc-next").textContent = n === total ? t("fc.page.submit") : t("fc.page.next");
   }
-  function showSection(n) {
-    var list = sections();
-    current = Math.max(1, Math.min(n, list.length));
-    document.querySelectorAll(".fcsec").forEach(function (s) { s.hidden = true; });
-    list[current - 1].hidden = false;
-    $("fc-progress").textContent = fill(t("fc.page.section"), { n: current, total: list.length });
-    $("fc-next").textContent = current === list.length ? t("fc.page.submit") : t("fc.page.next");
+  function showStep(name) {
+    step = name;
+    $("fc-why").hidden = name !== "why"; $("fc-follow").hidden = name !== "follow";
+    labels();
     $("fc-missing").hidden = true;
-    list[current - 1].querySelector("h2").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("fc-form").scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  function sectionComplete() {
-    var sec = sections()[current - 1], ok = true;
-    sec.querySelectorAll("fieldset.q").forEach(function (q) {
+  function fail(msg) { var m = $("fc-missing"); m.textContent = msg; m.hidden = false; return false; }
+  function stepComplete() {
+    if (step === "why") {
+      var box = document.querySelector('[data-q="why"]'), none = !ticked().length;
+      box.classList.toggle("invalid", none);
+      return none ? fail(t("fc.page.error_ticks")) : true;
+    }
+    var ok = true;
+    document.querySelectorAll("#fc-follow fieldset.q").forEach(function (q) {
       if (!visible(q)) return;
       var missing = answerOf(q) === undefined;
       q.classList.toggle("invalid", missing);
       if (missing) ok = false;
     });
-    return ok;
+    if (!ok) return fail(t("fc.page.missing"));
+    // registration dates: not in the future; start date at most 30 days after registration
+    var reg = document.querySelector('input[name="registration_date"]'), st = document.querySelector('input[name="start_date"]');
+    if (reg && visible(reg.closest("fieldset"))) {
+      var r = Date.parse(reg.value + "T00:00:00Z");
+      if (r > Date.now()) return fail(t("fc.page.error_reg_future"));
+      if (st && visible(st.closest("fieldset")) && Date.parse(st.value + "T00:00:00Z") - r > 30 * 86400000) return fail(t("fc.page.error_dates"));
+    }
+    return true;
   }
 
   function collect() {
-    var a = {};
-    document.querySelectorAll("fieldset.q").forEach(function (q) {
+    var a = { why: ticked() };
+    document.querySelectorAll("#fc-follow fieldset.q").forEach(function (q) {
       if (!visible(q)) return;
       var v = answerOf(q); if (v !== undefined) a[q.getAttribute("data-q")] = v;
     });
@@ -129,7 +147,7 @@
     var params = {}; for (var k in vars) params[k] = vars[k];
     for (var p in r.params || {}) {
       var v = r.params[p];
-      params[p] = (p === "date" || p === "from") ? fmtDate(v) : (typeof v === "number" && p !== "days" && p !== "count" ? money(v) : v);
+      params[p] = (p === "date" || p === "from" || p === "start") ? fmtDate(v) : (typeof v === "number" && p !== "days" && p !== "count" ? money(v) : v);
     }
     if (!text && key.indexOf("S2.") === 0) text = fill(((dict.fc && dict.fc.reason && dict.fc.reason["S2.not_sure"]) || english.fc.reason["S2.not_sure"]), { topic: pick(dict, "topic") || pick(english, "topic") || key });
     return fill(text || key, params);
@@ -197,7 +215,11 @@
     $("fc-form").hidden = true; $("fc-wait").hidden = false;
     call({ action: "check", tax_year: y.tax_year, language: lang, entry_page: "main", answers: y.route === "checker" ? collect() : {} })
       .then(function (res) { lastResult = res; $("fc-wait").hidden = true; renderResult(); $("fc-result").scrollIntoView({ behavior: "smooth" }); })
-      .catch(function () { $("fc-wait").hidden = true; $("fc-form").hidden = false; showError(t("fc.page.error_server")); });
+      .catch(function (err) {
+        $("fc-wait").hidden = true; $("fc-form").hidden = false;
+        var m = String(err && err.message);
+        fail(m === "answers" ? t("fc.page.missing") : t("fc.page.error_server"));
+      });
   }
 
   // ---------- start ----------
@@ -208,7 +230,7 @@
       dict = d || english;
       if (years.length) fillYears();
       applyVars();
-      if (!$("fc-form").hidden) showSection(current);
+      if (!$("fc-form").hidden) showStep(step);
       renderResult();
     });
   });
@@ -226,27 +248,28 @@
       var y = selectedYear(); if (!y) return;
       $("fc-error").hidden = true;
       if (y.route !== "checker") { $("fc-start").hidden = true; submit(); return; }
-      $("fc-start").hidden = true; $("fc-form").hidden = false; refresh(); showSection(1);
+      $("fc-start").hidden = true; $("fc-form").hidden = false; refresh(); showStep("why");
     });
     $("fc-form").addEventListener("change", function (e) {
       var tgt = e.target;
       // "None of these" clears the other choices, and the other choices clear "None of these"
-      if (tgt.name === "side_activity" && tgt.checked) {
-        document.querySelectorAll('input[name="side_activity"]').forEach(function (i) {
+      if (tgt.name === "why" && tgt.checked) {
+        document.querySelectorAll('input[name="why"]').forEach(function (i) {
           if ((tgt.value === "none") !== (i.value === "none")) i.checked = false;
         });
       }
       if (/__ns$/.test(tgt.name) && tgt.checked) { var num = document.querySelector('input[name="' + tgt.name.replace("__ns", "") + '"]'); if (num) num.value = ""; }
       if (tgt.type === "number" && tgt.value !== "") { var ns = document.querySelector('input[name="' + tgt.name + '__ns"]'); if (ns) ns.checked = false; }
       refresh();
+      if (step === "why") { labels(); if (ticked().length) { $("fc-missing").hidden = true; document.querySelector('[data-q="why"]').classList.remove("invalid"); } }
       var q = tgt.closest("fieldset.q"); if (q && answerOf(q) !== undefined) q.classList.remove("invalid");
     });
     $("fc-next").addEventListener("click", function () {
-      if (!sectionComplete()) { var m = $("fc-missing"); m.textContent = t("fc.page.missing"); m.hidden = false; return; }
-      if (current < sections().length) showSection(current + 1); else submit();
+      if (!stepComplete()) return;
+      if (step === "why" && hasFollowUps()) showStep("follow"); else submit();
     });
     $("fc-back").addEventListener("click", function () {
-      if (current > 1) showSection(current - 1);
+      if (step === "follow") showStep("why");
       else { $("fc-form").hidden = true; $("fc-start").hidden = false; }
     });
   });

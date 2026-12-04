@@ -4,7 +4,7 @@
 //   get    – reopens a saved result from its private link
 // Rules come from public.checker_rule_sets (status 'approved'); a year without approved rules is never checked.
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { runCheck, taxYearOptions, routeForYear, validateAnswers } from "./engine.ts";
+import { runCheck, taxYearOptions, routeForYear, validateAnswers, expandTicks, checkDates } from "./engine.ts";
 
 const LANGS = ["en", "ro", "pl", "bg", "lt", "ar", "ur"];
 const ENTRY_PAGES = ["main", "side-income", "selling-online", "ro-main", "letter-link"];
@@ -83,8 +83,11 @@ Deno.serve(async (req) => {
         return reply(200, { ...publicResult(fc, null), link: fc.private_token });
       }
 
-      const { answers, errors } = validateAnswers(body.answers);
+      const v = validateAnswers(body.answers);
+      const x = expandTicks(v.answers);
+      const errors = [...v.errors, ...x.errors, ...checkDates(x.answers, today)];
       if (errors.length) return reply(400, { error: "answers", details: errors.slice(0, 10) });
+      const answers = x.answers;
 
       const result = runCheck(rs!, taxYear, answers, today);
       const { data: fc, error } = await db.from("filing_checks")

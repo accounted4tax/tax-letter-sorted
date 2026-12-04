@@ -1336,7 +1336,14 @@
       "S3.register_by": "You're not registered for Self Assessment yet. Register by {date}.",
       "S3.register_now": "You're not registered for Self Assessment yet. The registration deadline ({date}) has passed, so register as soon as possible.",
       "S4.mtd_applies": "Your qualifying income on your last return was over £{over}, so Making Tax Digital for Income Tax applies to you from {from}.",
-      "S4.new_starter_later": "Making Tax Digital for Income Tax may apply from a later year once your first return is filed. HMRC will write to confirm."
+      "S4.new_starter_later": "Making Tax Digital for Income Tax may apply from a later year once your first return is filed. HMRC will write to confirm.",
+      "S0.covers": "You registered for Self Assessment with a start date of {start}. HMRC expects a tax return for every tax year from {start_year}, so you need to send one for {year}.",
+      "S0.years_list": "Tax returns HMRC expects from you: {years}.",
+      "S0.missed": "The deadline has passed for {missed}. If you haven't sent these returns, we can help you catch up – get a fixed quote.",
+      "S0.starts_later": "You gave HMRC a start date of {start}, so your registration doesn't cover {year}. You'll need a tax return from {start_year}.",
+      "S0.check_reg_year": "You registered in an earlier tax year ({reg_year}) than your start date. Check whether HMRC also expects a return for {reg_year} – look in your HMRC business tax account, or we can check for you once you authorise us.",
+      "S0.dont_remember": "We've used your registration date as your start date. Check the start date you gave HMRC in your business tax account.",
+      "S2.none_ticked": "None of the situations listed applied to you, so this checker can't tell whether you need a tax return. An accountant can look at your situation (£39)."
     },
     "flag": {
       "cis_refund_note": "Many CIS subcontractors are due a refund of the tax deducted. A tax return is how you claim it.",
@@ -1379,7 +1386,10 @@
       "missing": "Please answer the questions marked in red.",
       "error_server": "Something went wrong. Please try again.",
       "error_unavailable": "The checker isn't available right now. Please try again later.",
-      "contact_us": "Contact us"
+      "contact_us": "Contact us",
+      "error_dates": "The start date can't be more than 30 days after the date you registered. Please check both dates.",
+      "error_ticks": "Please tick at least one box, or \"None of these\".",
+      "error_reg_future": "The registration date can't be in the future. Please check the date."
     },
     "sections": {
       "1": "Your Self Assessment status",
@@ -1567,6 +1577,23 @@
       "qualifying_income_last_return": {
         "q": "What was your self-employed and property income on that return, before expenses?",
         "help": "Used only to see if Making Tax Digital applies to you."
+      },
+      "registration_date": {
+        "q": "When did you register for Self Assessment?",
+        "help": ""
+      },
+      "start_date_given": {
+        "q": "What start date did you give HMRC when you registered?",
+        "help": "This is the date you told HMRC your work or income started – not the day you actually started or got paid.",
+        "options": {
+          "same_day": "The same day I registered",
+          "different": "A different date",
+          "dont_remember": "I don't remember"
+        }
+      },
+      "start_date": {
+        "q": "Start date you gave HMRC",
+        "help": ""
       }
     },
     "topic": {
@@ -1592,6 +1619,29 @@
       "S2.general_partner": "whether you were a partner in a partnership",
       "S2.director": "whether you are a company director",
       "S2.director_dividends": "whether you received dividends as a director"
+    },
+    "_v11_approved": "Tick-box start and rules v1.1 wording approved by Eduard, 4 Dec 2026",
+    "why": {
+      "heading": "Why are you checking? Tick all that apply to you in this tax year, no matter how small the income.",
+      "registered": "I'm registered for Self Assessment (I have a UTR)",
+      "hmrc_asked": "HMRC has asked me to send a tax return",
+      "penalty_letter": "I've received a penalty letter from HMRC",
+      "self_employed": "I'm self-employed (a sole trader)",
+      "cis": "I work in construction as a self-employed subcontractor (CIS)",
+      "side_income": "I sell things online, have a side hustle or do gig work",
+      "tips": "I get tips or commission that aren't taxed through payroll",
+      "rent": "I rented out a property or land",
+      "room": "I let a room in my own home",
+      "shares": "I sold shares or investment funds (not in an ISA or pension)",
+      "crypto": "I sold, swapped or spent crypto, or got crypto as pay or from mining or staking",
+      "property_sale": "I sold a property or land in the UK",
+      "interest": "I received savings interest (not in an ISA)",
+      "dividends": "I received dividends from shares",
+      "child_benefit": "I or my partner get Child Benefit and I earn over £{threshold}",
+      "partnership": "I'm a partner in a business partnership",
+      "abroad": "I have income from abroad",
+      "director": "I'm a director of a limited company",
+      "none": "None of these"
     }
   }
 }

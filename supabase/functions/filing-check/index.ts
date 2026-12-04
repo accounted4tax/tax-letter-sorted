@@ -1,10 +1,30 @@
 // filing-check: "Do I need a tax return?" checker, server side. Fixed rules only – no AI.
 //   years  – tax year dropdown (built from today's date) with the default year and each year's route
 //   check  – validates the answers, applies the approved rules, saves answers + result (with the rules version used)
-//   get    – reopens a saved result from its private link
+//   get    – reopens a saved result from its private link (with the full explanation)
+//   email  – emails the full explanation (Brevo), at most 3 times per check; marketing consent is a separate, unticked choice
 // Rules come from public.checker_rule_sets (status 'approved'); a year without approved rules is never checked.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { runCheck, taxYearOptions, routeForYear, validateAnswers, expandTicks, checkDates } from "./engine.ts";
+import { buildExplanation, summaryOf } from "./explain.ts";
+
+const SITE = "https://taxletters.accounted4tax.co.uk";
+const PAGE = SITE + "/do-i-need-a-tax-return/";
+const SENDER = { name: "Tax Letter Sorted", email: "letters@accounted4tax.co.uk" };
+
+// Wording comes from the site's language files (same text as the page). Falls back to English per section.
+async function wording(lang: string) {
+  const load = async (x: string) => { try { const r = await fetch(`${SITE}/lang/${x}.json`, { cache: "no-store" }); return r.ok ? await r.json() : {}; } catch { return {}; } };
+  const en = await load("en");
+  const dict = lang === "en" ? en : await load(lang);
+  const fc: Record<string, any> = { ...(en.fc ?? {}) };
+  for (const [k, v] of Object.entries(dict.fc ?? {})) fc[k] = (typeof v === "object" && v && !Array.isArray(v)) ? { ...(fc[k] ?? {}), ...(v as object) } : v;
+  return fc;
+}
+async function ruleSetByVersion(version: string): Promise<Record<string, any> | null> {
+  const { data } = await db.from("checker_rule_sets").select("version, rules").eq("version", version).single();
+  return data ? { ...(data.rules as Record<string, any>), version: data.version } : null;
+}
 
 const LANGS = ["en", "ro", "pl", "bg", "lt", "ar", "ur"];
 const ENTRY_PAGES = ["main", "side-income", "selling-online", "ro-main", "letter-link"];
@@ -99,7 +119,7 @@ Deno.serve(async (req) => {
         rules_applied: result.rules_applied, flags: result.flags, reasons: result.reasons, completeness: result.completeness,
       });
       if (e2) throw new Error("save_result:" + e2.message);
-      return reply(200, { ...publicResult(fc, result), link: fc.private_token });
+      return reply(200, { ...publicResult(fc, result), summary: summaryOf(result), link: fc.private_token });
     }
 
     // ---------- reopen from the private link ----------
@@ -115,7 +135,47 @@ Deno.serve(async (req) => {
         const yr = rs?.tax_years_approved?.[fc.tax_year];
         if (yr) row = { ...row, deadlines: { register_by: yr.register_by, paper_return_due: yr.paper_return_due, online_return_and_payment_due: yr.online_return_and_payment_due } };
       }
-      return reply(200, publicResult(fc, row));
+      if (!row) return reply(200, publicResult(fc, null));
+      const rs = await ruleSetByVersion(row.rules_version);
+      const words = await wording(fc.language);
+      const ex = buildExplanation({ result: { ...row, tax_year: fc.tax_year }, rules: rs ?? {}, fc: words, lang: "en",
+        yearLabel: rs?.tax_years_approved?.[fc.tax_year]?.label ?? fc.tax_year, site: SITE, link: PAGE + "#r=" + token });
+      const { html: _h, text: _t, subject: _s, ...explanation } = ex;
+      return reply(200, { ...publicResult(fc, row), summary: summaryOf(row), explanation });
+    }
+
+    // ---------- email the full explanation ----------
+    if (body.action === "email") {
+      const token = String(body.link ?? "");
+      const email = String(body.email ?? "").trim().toLowerCase();
+      if (!/^[0-9a-f]{40,80}$/.test(token)) return reply(400, { error: "bad_request" });
+      if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return reply(400, { error: "bad_email" });
+      const marketing = body.marketing === true;
+      const { data: fc } = await db.from("filing_checks").select("id, ref, tax_year, language, email_sends, data_deleted_at").eq("private_token", token).single();
+      if (!fc || fc.data_deleted_at) return reply(404, { error: "not_found" });
+      if ((fc.email_sends ?? 0) >= 3) return reply(429, { error: "limit" });
+      const { data: rr } = await db.from("filing_check_results").select("*").eq("check_id", fc.id).order("created_at", { ascending: false }).limit(1);
+      const row = rr?.[0];
+      if (!row) return reply(404, { error: "not_found" });
+      const key = Deno.env.get("BREVO_API_KEY");
+      if (!key) throw new Error("brevo_not_configured");
+      const rs = await ruleSetByVersion(row.rules_version);
+      const words = await wording(fc.language);
+      const ex = buildExplanation({ result: { ...row, tax_year: fc.tax_year }, rules: rs ?? {}, fc: words, lang: "en",
+        yearLabel: rs?.tax_years_approved?.[fc.tax_year]?.label ?? fc.tax_year, site: SITE, link: PAGE + "#r=" + token });
+      const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: { "api-key": key, "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify({ sender: SENDER, to: [{ email }], subject: ex.subject, htmlContent: ex.html, textContent: ex.text, tags: ["filing_check_summary"] }),
+      });
+      const j = await res.json().catch(() => ({}));
+      await db.from("email_log").insert({ filing_check_id: fc.id, recipient: email, email_type: "filing_check_summary",
+        provider_message_id: j.messageId ?? null, status: res.ok ? "sent" : "failed" });
+      if (!res.ok) throw new Error("brevo_" + res.status);
+      const upd: Record<string, unknown> = { email, summary_sent_at: new Date().toISOString(), email_sends: (fc.email_sends ?? 0) + 1 };
+      if (marketing) { upd.marketing_consent = true; upd.marketing_consent_at = new Date().toISOString(); }
+      await db.from("filing_checks").update(upd).eq("id", fc.id);
+      return reply(200, { sent: true });
     }
 
     return reply(400, { error: "action" });

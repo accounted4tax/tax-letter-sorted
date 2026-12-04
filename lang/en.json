@@ -1642,6 +1642,96 @@
       "abroad": "I have income from abroad",
       "director": "I'm a director of a limited company",
       "none": "None of these"
+    },
+    "_v12_draft": "Verdicts, email box, emailed explanation and Because-lines: DRAFT 4 Dec 2026, awaiting Eduard's approval (doc: Result screen and emailed explanation)",
+    "verdict": {
+      "yes_expected": {
+        "title": "Yes – HMRC is expecting a tax return from you",
+        "line": "For {year}. Your full explanation lists the years and the deadline: {due}."
+      },
+      "yes_likely": {
+        "title": "Yes – you are likely to need a tax return",
+        "line": "For {year}. Online return and payment due by {due}."
+      },
+      "no": {
+        "title": "No – your answers don't show you need a tax return",
+        "line": "For {year}, based only on your answers."
+      },
+      "tell_hmrc": {
+        "title": "No tax return shown – but you may need to tell HMRC something",
+        "line": "Your explanation says what to tell HMRC."
+      },
+      "more_info": {
+        "title": "We need more information",
+        "line": "Your explanation lists what to check – or an accountant can look at it for you (£39)."
+      },
+      "covers": "Your explanation covers:"
+    },
+    "email": {
+      "heading": "Get your full explanation by email – free",
+      "text": "Why you need (or don't need) a tax return, the years and deadlines, what to do next, and the GOV.UK rules we used.",
+      "field": "Email address",
+      "button": "Email me my explanation",
+      "sent": "Sent to {email}. Check your inbox (and spam folder). The link in the email works for 14 days.",
+      "small": "We use your email only to send this explanation, unless you tick the box above.",
+      "privacy": "Privacy Policy",
+      "bad_email": "Please enter a valid email address.",
+      "limit": "This explanation has already been sent 3 times. Please check your inbox or spam folder.",
+      "subject": "Your tax return check for {year}: {answer}",
+      "hello": "Here is your tax return check for {year}.",
+      "why_heading": "Why you need a tax return",
+      "explained_heading": "Your answers, explained",
+      "check_heading": "Things to check",
+      "dates_heading": "Key dates",
+      "next_heading": "What to do next",
+      "btn_register": "Register me for Self Assessment – £19.99",
+      "btn_first_return": "Do my first tax return – £119",
+      "btn_review": "Accountant check – £39",
+      "btn_letter": "Explain an HMRC letter – free",
+      "view_again": "View your result again (link works for 14 days)",
+      "sources_heading": "Where these rules come from (GOV.UK)",
+      "footer": "Tax Letter Sorted by Accounted4Tax Ltd · letters@accounted4tax.co.uk · 07563 811938",
+      "unsubscribe": "You're getting this email because you asked for your tax return check.",
+      "btn_missed": "Catch up on missed returns – fixed quote"
+    },
+    "because": {
+      "S0.covers": "Because you registered for Self Assessment with a start date of {start}, HMRC expects tax returns for {years}.",
+      "S1.asked": "Because HMRC has asked you to send a tax return.",
+      "S1.penalty_letter": "Because HMRC has sent you a penalty letter, it expects a tax return from you.",
+      "R1.over_allowance": "Because your self-employed takings were more than £{allowance} (the trading allowance).",
+      "R3.cis_over_allowance": "Because your CIS gross pay was more than £{allowance}. You may also be due a refund of CIS tax.",
+      "R4.over_allowance": "Because you sold on Vinted, eBay or similar, or did gig work or other side work, and your takings were more than £{allowance}.",
+      "R6.over_allowance": "Because your rent was more than £{allowance} (the property allowance).",
+      "R6.unfurnished_room": "Because your rent was more than £{allowance} (the property allowance).",
+      "R7.over_limit": "Because your income from letting a room was more than £{limit} (the Rent a Room limit).",
+      "R8.gains_over_allowance": "Because your gains from selling shares, funds or crypto were more than £{allowance} (the Capital Gains Tax allowance).",
+      "R10.not_main_home": "Because you sold a UK property that wasn't your main home the whole time. A separate Capital Gains Tax report is also due within {days} days of completion.",
+      "R11.over_trigger": "Because your savings interest or dividends were more than £{trigger}.",
+      "R12.no_paye": "Because you need to pay the High Income Child Benefit Charge through Self Assessment.",
+      "R12.with_other_return": "Because you need to pay the High Income Child Benefit Charge through Self Assessment.",
+      "R13.partner": "Because you were a partner in a business partnership.",
+      "R15.dividends": "Because you received dividends as a company director."
+    },
+    "heading": {
+      "registered": "Registration",
+      "hmrc_asked": "Letter from HMRC",
+      "penalty_letter": "Penalty letter",
+      "self_employed": "Self-employment",
+      "cis": "Construction (CIS)",
+      "side_income": "Online selling and side income",
+      "tips": "Tips and commission",
+      "rent": "Renting out property",
+      "room": "Letting a room in your home",
+      "shares": "Shares and investment funds",
+      "crypto": "Crypto",
+      "property_sale": "Selling a UK property",
+      "savings": "Savings interest and dividends",
+      "child_benefit": "Child Benefit",
+      "partnership": "Partnership",
+      "abroad": "Income from abroad",
+      "director": "Company director",
+      "mtd": "Making Tax Digital",
+      "none": "Your situation"
     }
   }
 }

@@ -159,59 +159,85 @@
     return fill(text || key, params);
   }
 
+  // Short answer on screen; the full explanation goes by email (or shows in full when opened from the private link).
+  var VERDICT_CLASS = { yes_expected: "yes", yes_likely: "yes", no: "no", tell_hmrc: "warn", more_info: "warn" };
+  function verdictCard(box, res) {
+    var y = null; years.forEach(function (x) { if (x.tax_year === res.tax_year) y = x; });
+    var yearText = y ? fill(t("fc.page.year_option"), { start: fmtDate(y.start), end: fmtDate(y.end) }) : res.tax_year;
+    var due = res.result && res.result.deadlines ? fmtDate(res.result.deadlines.online_return_and_payment_due) : "";
+    var v = res.summary.verdict, card = el("div", "fcverdict " + (VERDICT_CLASS[v] || "warn"));
+    card.appendChild(el("h2", null, t("fc.verdict." + v + ".title")));
+    card.appendChild(el("p", null, fill(t("fc.verdict." + v + ".line"), { year: yearText, due: due })));
+    box.appendChild(card);
+    return yearText;
+  }
+  function emailBox(box, res) {
+    var form = el("form", "card stack fcemail"); form.noValidate = true;
+    form.appendChild(el("h2", null, t("fc.email.heading")));
+    form.appendChild(el("p", "small", t("fc.email.text")));
+    if (res.summary.headings.length) {
+      var cov = el("p", "small"); cov.appendChild(el("b", null, t("fc.verdict.covers") + " "));
+      cov.appendChild(document.createTextNode(res.summary.headings.map(function (h) { return t("fc.heading." + h); }).join(" · ")));
+      form.appendChild(cov);
+    }
+    var f = el("label", "field"); f.appendChild(el("span", null, t("fc.email.field")));
+    var inp = el("input"); inp.type = "email"; inp.autocomplete = "email"; inp.required = true; f.appendChild(inp); form.appendChild(f);
+    var mk = el("label", "check"), cb = el("input"); cb.type = "checkbox"; mk.appendChild(cb); mk.appendChild(el("span", null, t("fc.marketing_box"))); form.appendChild(mk);
+    var go = el("button", "btn", t("fc.email.button")); go.type = "submit"; form.appendChild(go);
+    var msg = el("p", "error"); msg.hidden = true; msg.setAttribute("role", "alert"); form.appendChild(msg);
+    var small = el("p", "small"); small.appendChild(document.createTextNode(t("fc.email.small") + " "));
+    var pl = el("a", null, t("fc.email.privacy")); pl.href = BASE + "privacy.html"; small.appendChild(pl); form.appendChild(small);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault(); msg.hidden = true;
+      var email = inp.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = t("fc.email.bad_email"); msg.hidden = false; return; }
+      go.disabled = true;
+      call({ action: "email", link: res.link, email: email, marketing: cb.checked })
+        .then(function () { form.innerHTML = ""; form.appendChild(el("p", "success", fill(t("fc.email.sent"), { email: email }))); })
+        .catch(function (err) {
+          go.disabled = false;
+          var m = String(err && err.message);
+          msg.textContent = m === "limit" ? t("fc.email.limit") : m === "bad_email" ? t("fc.email.bad_email") : t("fc.page.error_server");
+          msg.hidden = false;
+        });
+    });
+    box.appendChild(form);
+  }
+  function fullExplanation(box, res) {
+    var x = res.explanation; if (!x) return;
+    function list(items) { var ul = el("ul", "list"); items.forEach(function (i) { ul.appendChild(el("li", null, i)); }); return ul; }
+    if (x.why.length) { box.appendChild(el("h2", null, t("fc.email.why_heading"))); box.appendChild(list(x.why)); }
+    if (x.explained.length) {
+      box.appendChild(el("h2", null, t("fc.email.explained_heading")));
+      x.explained.forEach(function (g) { box.appendChild(el("h3", "fch3", g.heading)); box.appendChild(list(g.items)); });
+    }
+    if (x.check.length) { box.appendChild(el("h2", null, t("fc.email.check_heading"))); box.appendChild(list(x.check)); }
+    if (x.dates.length) { var d = el("div", "card stack"); d.appendChild(el("h2", null, t("fc.email.dates_heading"))); d.appendChild(list(x.dates)); box.appendChild(d); }
+    box.appendChild(el("h2", null, t("fc.email.next_heading")));
+    x.buttons.forEach(function (b, i) { var a = el("a", i === 0 ? "btn" : "btn secondary", b.text); a.href = b.href; box.appendChild(a); });
+    if (x.sources.length) {
+      box.appendChild(el("h2", null, t("fc.sources_heading")));
+      var sl = el("ul", "list");
+      x.sources.forEach(function (u) { var li = el("li"), a3 = el("a", null, u.replace("https://www.", "")); a3.href = u; a3.rel = "noopener"; a3.target = "_blank"; li.appendChild(a3); sl.appendChild(li); });
+      box.appendChild(sl);
+    }
+  }
+
   function renderResult() {
     var res = lastResult; if (!res) return;
     var box = $("fc-result"); box.innerHTML = "";
-    var y = null; years.forEach(function (x) { if (x.tax_year === res.tax_year) y = x; });
-    var yearText = y ? fill(t("fc.page.year_option"), { start: fmtDate(y.start), end: fmtDate(y.end) }) : res.tax_year;
-
     if (!res.result) {   // missed return or year not reviewed
-      var msg = res.route === "missed_returns" ? t("fc.missed_returns") : t("fc.not_reviewed_year");
-      box.appendChild(el("p", "lead", fill(msg, { year: yearText })));
+      var y0 = null; years.forEach(function (x) { if (x.tax_year === res.tax_year) y0 = x; });
+      var yt = y0 ? fill(t("fc.page.year_option"), { start: fmtDate(y0.start), end: fmtDate(y0.end) }) : res.tax_year;
+      box.appendChild(el("p", "lead", fill(res.route === "missed_returns" ? t("fc.missed_returns") : t("fc.not_reviewed_year"), { year: yt })));
       var a = el("a", "btn", t("fc.page.contact_us")); a.href = BASE + "contact.html"; box.appendChild(a);
     } else {
-      var r = res.result, vars = res.tax_year ? yearVars(res.tax_year) : {};
-      var head = t("fc.result." + r.result_type + ".title"), body = t("fc.result." + r.result_type + ".text");
-      box.appendChild(el("h2", null, head));
-      box.appendChild(el("p", "lead", fill(body, { year: yearText })));
-
-      var ul = el("ul", "list");
-      r.reasons.forEach(function (x) { ul.appendChild(el("li", null, reasonText(x, vars))); });
-      (r.flags || []).forEach(function (f) {
-        if (f === "link_letter_explainer") {
-          var li = el("li"), a2 = el("a", null, t("fc.penalty_letter_link")); a2.href = BASE + "upload.html"; li.appendChild(a2); ul.appendChild(li);
-        } else if (t("fc.flag." + f)) ul.appendChild(el("li", null, t("fc.flag." + f)));
-      });
-      box.appendChild(ul);
-
-      if (r.deadlines) {
-        var d = el("div", "card stack");
-        d.appendChild(el("h2", null, fill(t("fc.deadlines.heading"), { year: yearText })));
-        ["register_by", "paper_return_due", "online_return_and_payment_due"].forEach(function (k) {
-          if (k === "register_by" && !(r.rules_applied || []).some(function (x) { return x === "S3"; })) return;
-          d.appendChild(el("p", null, fill(t("fc.deadlines." + k), { date: fmtDate(r.deadlines[k]) })));
-        });
-        box.appendChild(d);
-      }
-
-      box.appendChild(el("p", "small", fill(t("fc.completeness"), { n: r.completeness })));
-
-      // GOV.UK sources for the rules that applied
-      var srcs = [], seen = {};
-      (rules.rules || []).forEach(function (rule) {
-        if ((r.rules_applied || []).indexOf(rule.id) < 0) return;
-        (rule.source || []).forEach(function (u) { if (!seen[u]) { seen[u] = 1; srcs.push(u); } });
-      });
-      if (srcs.length) {
-        box.appendChild(el("h2", null, t("fc.sources_heading")));
-        var sl = el("ul", "list");
-        srcs.forEach(function (u) { var li = el("li"), a3 = el("a", null, u.replace("https://www.", "")); a3.href = u; a3.rel = "noopener"; a3.target = "_blank"; li.appendChild(a3); sl.appendChild(li); });
-        box.appendChild(sl);
-      }
-      box.appendChild(el("p", "small", fill(t("fc.disclaimer"), { version: r.rules_version, date: fmtDate(rules.date_checked) })));
+      verdictCard(box, res);
+      if (res.explanation) fullExplanation(box, res); else emailBox(box, res);
+      box.appendChild(el("p", "small", fill(t("fc.disclaimer"), { version: res.result.rules_version, date: rules ? fmtDate(rules.date_checked) : "" })));
     }
     var again = el("button", "btn secondary", t("fc.page.check_again")); again.type = "button";
-    again.addEventListener("click", function () { location.reload(); });
+    again.addEventListener("click", function () { location.href = location.pathname; });
     box.appendChild(again);
     box.hidden = false;
   }
@@ -246,6 +272,11 @@
       .then(function (all) {
         english = all[0]; dict = dict || english; rules = all[1]; years = all[2].years || [];
         fillYears(); applyVars();
+        var m = location.hash.match(/^#r=([0-9a-f]{40,80})$/);
+        if (m) {
+          $("fc-start").hidden = true; $("fc-wait").hidden = false;
+          return call({ action: "get", link: m[1] }).then(function (res) { lastResult = res; $("fc-wait").hidden = true; renderResult(); });
+        }
       })
       .catch(function () { showError(t("fc.page.error_unavailable") || "The checker isn't available right now. Please try again later."); $("fc-begin").disabled = true; });
 

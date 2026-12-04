@@ -44,3 +44,4 @@ Admin sign-in: Supabase Auth email + password; the user must be created in the d
 Edge function added 3 Dec 2026: filing-check v1 (filing checker: years / check / get). Rules engine in filing-check/engine.ts, 65 tests in engine.test.ts (run: node --experimental-strip-types engine.test.ts). Live test FC-0001 (made-up sole trader) → return_likely, rules v1.0.
 - 027_filing_checks_14_days – applied 3 Dec 2026 (Claude). Checker answers kept 14 days (Eduard). Test check FC-0001 deleted.
 - 028_filing_rules_v1_1 – applied 4 Dec 2026 (Claude). Rules v1.1 approved by Eduard (tick-box start, registration-date S0, None of these → review); v1.0 retired. filing-check function redeployed; 98 engine tests pass.
+- 029_filing_check_email – applied 4 Dec 2026 (Claude). email_type 'filing_check_summary' (checked pg_constraint first), email_log.filing_check_id, filing_checks.email_sends (max 3). filing-check: email + get-with-explanation actions; explain.ts with 16 tests.

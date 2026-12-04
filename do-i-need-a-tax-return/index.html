@@ -111,7 +111,7 @@
     <label class="field"><span class="sr" data-i18n="fc.q.trading_takings.q">What were your total takings for the year, before expenses?</span><span class="fcmoney">£<input type="number" inputmode="decimal" min="0" step="0.01" name="trading_takings" autocomplete="off"></span></label>
     <label class="check"><input type="checkbox" name="trading_takings__ns"><span data-i18n="fc.page.amount_not_sure">I&#x27;m not sure of the amount</span></label>
   </fieldset>
-  <fieldset class="q" data-q="wants_to_claim" data-type="yn">
+  <fieldset class="q" data-q="wants_to_claim" data-type="yn" data-if="trading_takings:<=allowance" hidden>
     <legend data-i18n="fc.q.wants_to_claim.q">Do you want to claim a loss or expenses, or pay voluntary National Insurance?</legend>
     <span class="hint" data-i18n="fc.q.wants_to_claim.help" data-var="allowance">Only matters if your takings were £1,000 or less.</span>
     <div class="stack fcopts"><label class="opt"><input type="radio" name="wants_to_claim" value="yes"><span data-i18n="fc.page.yes">Yes</span></label><label class="opt"><input type="radio" name="wants_to_claim" value="no"><span data-i18n="fc.page.no">No</span></label><label class="opt"><input type="radio" name="wants_to_claim" value="not_sure"><span data-i18n="fc.page.not_sure">I&#x27;m not sure</span></label></div>
@@ -286,6 +286,6 @@
     </nav>
   </div>
 </footer>
-<script src="../js/checker.js?v=20261204a"></script>
+<script src="../js/checker.js?v=20261204b"></script>
 </body>
 </html>

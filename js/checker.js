@@ -81,7 +81,13 @@
     var cond = q.getAttribute("data-if"); if (!cond) return true;
     var parts = cond.split(":"), parent = document.querySelector('[data-q="' + parts[0] + '"]');
     if (!parent || !visible(parent)) return false;
-    var a = answerOf(parent), want = parts[1].split("|");
+    var a = answerOf(parent);
+    // "<=name": show only when the amount entered is at or under that approved figure for the chosen year
+    if (parts[1].charAt(0) === "<") {
+      var y = selectedYear(), lim = y && rules ? rules.thresholds.trading_allowance[y.tax_year] : null;
+      return typeof a === "number" && lim != null && a <= Number(lim);
+    }
+    var want = parts[1].split("|");
     if (Array.isArray(a)) return a.some(function (x) { return want.indexOf(x) > -1; });
     return want.indexOf(a) > -1;
   }
@@ -250,6 +256,7 @@
       if (y.route !== "checker") { $("fc-start").hidden = true; submit(); return; }
       $("fc-start").hidden = true; $("fc-form").hidden = false; refresh(); showStep("why");
     });
+    $("fc-form").addEventListener("input", function (e) { if (e.target.type === "number") refresh(); });
     $("fc-form").addEventListener("change", function (e) {
       var tgt = e.target;
       // "None of these" clears the other choices, and the other choices clear "None of these"

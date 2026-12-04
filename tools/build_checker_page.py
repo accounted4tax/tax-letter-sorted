@@ -20,7 +20,7 @@ BOXES = ["registered", "hmrc_asked", "penalty_letter", "self_employed", "cis", "
 GROUPS = [
  ("registered", [("registration_date", "date", None), ("start_date_given", "radio3", None), ("start_date", "date", "start_date_given:different"),
                  ("already_files", "yn", None), ("qualifying_income_last_return", "amount", "already_files:yes")]),
- ("self_employed", [("trading_takings", "amount", None), ("wants_to_claim", "yn", None)]),
+ ("self_employed", [("trading_takings", "amount", None), ("wants_to_claim", "yn", "trading_takings:<=allowance")]),
  ("cis", [("cis_gross_pay", "amount", None)]),
  ("side_income", [("side_activity", "multi", None), ("side_takings", "amount", "side_activity:buy_to_resell|make_to_sell|gig_or_services")]),
  ("rent", [("gross_rent", "amount", None)]),
